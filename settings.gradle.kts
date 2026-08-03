@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "kmp-advanced-hello-world-core"
 include(":core")
+include(":core-testkit")

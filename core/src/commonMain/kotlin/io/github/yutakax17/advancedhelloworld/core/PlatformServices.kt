@@ -12,9 +12,15 @@ public fun interface UuidGenerator {
 public interface Logger {
     public fun debug(message: String)
 
-    public fun warn(message: String, cause: Throwable? = null)
+    public fun warn(
+        message: String,
+        cause: Throwable? = null,
+    )
 
-    public fun error(message: String, cause: Throwable? = null)
+    public fun error(
+        message: String,
+        cause: Throwable? = null,
+    )
 }
 
 public fun interface Connectivity {
