@@ -21,7 +21,7 @@ jobs:
       - name: Verify tag and build package
         run: |
           test "v$(./gradlew -q properties | sed -n 's/^version: //p')" = "$GITHUB_REF_NAME"
-          ./gradlew --no-daemon check publishAllPublicationsToLocalRepository
+          ./gradlew --no-daemon check assemble publishAllPublicationsToLocalRepository
           mkdir -p release
       - uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0
         with:
