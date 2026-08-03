@@ -18,6 +18,10 @@ kotlin {
 }
 
 publishing {
+    publications.withType<MavenPublication>().configureEach {
+        artifactId = "kmp-advanced-hello-world-core"
+    }
+
     repositories {
         maven {
             name = "local"
