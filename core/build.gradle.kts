@@ -18,8 +18,11 @@ kotlin {
 }
 
 publishing {
-    publications.withType<MavenPublication>().configureEach {
+    publications.named<MavenPublication>("kotlinMultiplatform") {
         artifactId = "kmp-advanced-hello-world-core"
+    }
+    publications.named<MavenPublication>("jvm") {
+        artifactId = "kmp-advanced-hello-world-core-jvm"
     }
 
     repositories {
