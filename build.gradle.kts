@@ -51,6 +51,7 @@ dependencyCheck {
     failBuildOnCVSS = 7.0F
     formats = listOf("HTML", "SARIF")
     suppressionFile = "config/dependency-check-suppressions.xml"
+    nvd.apiKey = providers.environmentVariable("NVD_API_KEY").orNull
 }
 
 dependencyAnalysis {
