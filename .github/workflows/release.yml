@@ -1,6 +1,7 @@
 name: Release
 
 on:
+  # Provides an explicit release path while retaining tag and VERSION validation.
   workflow_dispatch:
   push:
     tags: ["v*"]

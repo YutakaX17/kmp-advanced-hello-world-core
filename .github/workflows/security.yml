@@ -1,6 +1,7 @@
 name: Security
 
 on:
+  # Provides an explicit validation path when repository event delivery is delayed.
   workflow_dispatch:
   pull_request:
   push:
