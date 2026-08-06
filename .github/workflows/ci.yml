@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-java@d7793b545071e98d581d3bf084a51c3213318a07 # v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@06832c7b30a0129d7fb559bcc6e43d26f6374244 # v4
+        with:
+          validate-wrappers: true
+      - name: Quality, tests, API, dependencies, and publications
+        run: >
+          ./gradlew --no-daemon
+          spotlessCheck detekt apiCheck buildHealth
+          check assemble publishAllPublicationsToLocalRepository
+      - name: Validate MIT publication metadata
+        run: |
+          mapfile -t poms < <(find core core-testkit -path '*/publications/*/pom-default.xml')
+          test "${#poms[@]}" -gt 0
+          for pom in "${poms[@]}"; do
+            grep -q '<name>MIT License</name>' "$pom"
+            grep -q '<url>https://opensource.org/license/mit</url>' "$pom"
+          done
+      - name: Resolve publication from clean consumer
+        run: ./gradlew --no-daemon -p consumer-fixture clean build
